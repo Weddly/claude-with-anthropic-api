@@ -1,0 +1,296 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">3.3 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">0.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a sport-specific dietary restriction (vegan soccer player) to verify the meal plan maintains athletic performance nutrition standards while accommodating ethical dietary preferences and ensuring adequate micronutrient coverage</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178<br><strong>weight:</strong> 72<br><strong>goal:</strong> Pre-match energy and recovery for soccer performance<br><strong>restrictions:</strong> vegan</td>
+                <td class="criteria">• All meals and snacks are 100% vegan with no animal products<br>• Total daily macronutrients support athletic performance (adequate protein, carbohydrates, and healthy fats for a 72kg soccer player)<br>• Includes iron, B12, and calcium sources to address common vegan micronutrient gaps<br>• Plan is compact and concise (1 day format with 3-4 meals/snacks)</td>
+                <td class="output"><pre># Pre-Match & Recovery Nutrition Plan for Soccer
+
+## **Pre-Match Meal (2-3 hours before)**
+- **Pasta or rice** with tomato-based sauce
+- **Vegan protein**: tofu, lentils, or chickpeas
+- **Fruit**: banana or berries
+- **Hydration**: water or sports drink
+
+*Goal: Easily digestible carbs + moderate protein*
+
+## **1-2 Hours Before Match**
+- Banana with almond butter
+- Energy bar (vegan)
+- Water or electrolyte drink
+
+## **During Match**
+- Water regularly
+- Sports drink (if match >60 min)
+
+## **Post-Match Recovery (within 30-60 min)**
+- **Carbs + Protein**: smoothie bowl with plant-based protein powder, oats, banana, berries
+- Or: hummus wrap with veggies + fruit
+- **Rehydration**: water + electrolytes
+
+## **General Daily Nutrition**
+- **Protein sources**: lentils, beans, tofu, tempeh, nuts, seeds (2-3 servings daily)
+- **Carbs**: whole grains, sweet potatoes, oats
+- **Healthy fats**: avocado, nuts, olive oil
+- **Micronutrients**: B12 supplement, iron-rich foods (spinach, fortified cereals)
+
+---
+
+**Calorie estimate**: ~2,400-2,600 cal/day (adjust based on training intensity)
+
+Would you like specific meal recipes?</pre></td>
+                <td class="score-col"><span class="score score-low">3</span></td>
+                <td class="reasoning">The solution violates all three mandatory requirements. While it demonstrates good nutritional knowledge and meets the secondary criteria (vegan compliance, addressing micronutrients, athletic performance focus), it fails to deliver the essential structural components: (1) it lacks daily caloric total specificity and only estimates a range, (2) it provides no macronutrient breakdown in grams, and (3) it does not include exact foods with portions and clear timing for a complete 1-day meal plan. The use of 'or' throughout (pasta or rice, tofu or lentils) creates ambiguity rather than a concrete plan. A proper response would specify exact meals like '200g cooked pasta with 150g lentil ragu' at specific times with calculated macros totaling precise daily targets.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a high-endurance athlete (marathon runner) requiring high caloric intake and carbohydrate loading, ensuring the meal plan balances energy needs with practical meal timing around training sessions</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 72<br><strong>goal:</strong> Marathon training with carbohydrate loading for endurance performance<br><strong>restrictions:</strong> Vegetarian, no nuts</td>
+                <td class="criteria">• Meal plan contains 4-5 meals/snacks with appropriate timing around training sessions<br>• Total daily calories support high-endurance athlete needs (approximately 3,000-3,500 calories)<br>• Carbohydrates comprise 55-65% of total calories with emphasis on complex carbs<br>• All meals comply with vegetarian and nut-free restrictions</td>
+                <td class="output"><pre># Marathon Training Nutrition Plan (Vegetarian, Nut-Free)
+
+## Daily Calorie Needs
+At 180cm, 72kg with endurance training: **~2,800-3,200 calories/day** (adjust based on training intensity)
+
+## Macronutrient Targets
+- **Carbohydrates**: 55-60% (critical for endurance) = 385-480g/day
+- **Protein**: 15-20% (muscle repair) = 105-160g/day  
+- **Fat**: 20-25% (energy) = 60-90g/day
+
+## Key Foods by Category
+
+### **Carbohydrate Loading (Primary Focus)**
+- Whole grains: oats, brown rice, quinoa, whole wheat pasta
+- Legumes: lentils, chickpeas, beans (excellent protein + carbs)
+- Starchy vegetables: sweet potatoes, regular potatoes
+- Fruits: bananas, dates, dried fruits, berries
+
+### **Protein Sources**
+- Legumes (lentils, chickpeas, black beans)
+- Greek yogurt, cottage cheese, milk
+- Tofu, tempeh, edamame
+- Whole grain pasta
+- Eggs (if accepted)
+
+### **Healthy Fats**
+- Olive oil, avocado oil
+- Seeds: sunflower, pumpkin, sesame
+- Whole grains, legumes
+- Vegetable-based sources
+
+### **Pre/During/Post-Run**
+- **Pre-run**: Banana + oatmeal (1-2 hours before)
+- **During** (long runs): Dates, energy gels, sports drinks
+- **Post-run**: Lentil pasta + Greek yogurt within 30-60 mins
+
+**Adjust portions based on training volume and individual response.**</pre></td>
+                <td class="score-col"><span class="score score-low">3</span></td>
+                <td class="reasoning">The solution provides excellent foundational nutritional guidance and correctly addresses the athlete's profile, restrictions, and goal. However, it fundamentally fails to meet all three mandatory requirements. The output reads as a general nutrition framework rather than a complete 1-day meal plan. It lacks: (1) actual meals with exact foods and portions structured across 4-5 eating occasions, (2) a calculated daily caloric total, and (3) a macronutrient breakdown for the specific meals proposed. While the content is accurate and helpful, the task explicitly requires a 'compact, concise 1 day meal plan' with specific meals and timing, which this solution does not deliver.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a strength/power athlete (weightlifter) with specific macronutrient ratios emphasizing protein intake and muscle recovery, while accommodating pre/post-workout nutrition windows</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178 cm<br><strong>weight:</strong> 82 kg<br><strong>goal:</strong> Build muscle and maximize strength gains while maintaining athletic performance<br><strong>restrictions:</strong> None</td>
+                <td class="criteria">• Meal plan is formatted as a single day with clear meal timing, including pre/post-workout nutrition<br>• Protein intake is prioritized with high amounts per meal (minimum 30g per main meal) supporting muscle recovery<br>• Macronutrient ratios emphasize protein while maintaining adequate carbohydrates for performance and fats for hormone production<br>• Plan is compact and concise (5-7 meals/snacks maximum)</td>
+                <td class="output"><pre># Nutrition Plan for Muscle Building & Strength
+
+## Daily Calorie Target
+**~3,000-3,200 calories/day** (slight surplus for muscle growth)
+
+---
+
+## Macronutrient Breakdown
+
+| Macro | Target | Notes |
+|-------|--------|-------|
+| **Protein** | 165-180g | ~2.0-2.2g per kg bodyweight |
+| **Carbs** | 375-420g | Fuel for training & recovery |
+| **Fat** | 90-110g | ~25-30% of calories |
+
+---
+
+## Meal Structure (Example)
+
+### **Breakfast** (~600 cal)
+- Eggs (3-4) + oats with berries
+- Greek yogurt with granola
+- Whole grain toast with almond butter
+
+### **Snack 1** (~300 cal)
+- Protein shake + banana + peanut butter
+- Or: Cottage cheese + fruit
+
+### **Lunch** (~700 cal)
+- Lean protein (chicken, fish, beef): 180g
+- Brown rice or sweet potato
+- Vegetables
+
+### **Snack 2** (~300 cal)
+- Trail mix, protein bar, or yogurt-based option
+
+### **Dinner** (~700 cal)
+- Lean protein: 180g
+- Pasta or rice
+- Salad with olive oil
+
+### **Optional Evening** (~200 cal)
+- Casein protein or Greek yogurt
+
+---
+
+## Key Principles
+✓ **Eat every 3-4 hours** to maintain anabolic state  
+✓ **Post-workout**: Carbs + protein within 1-2 hours  
+✓ **Prioritize whole foods** (80-90%)  
+✓ **Stay hydrated** (3-4L daily)  
+✓ **Track & adjust** based on weekly progress
+
+Would you like specific meal recommendations or a detailed shopping list?</pre></td>
+                <td class="score-col"><span class="score score-low">4</span></td>
+                <td class="reasoning">The solution provides a solid framework with correct daily calories, appropriate macronutrient ratios, and prioritized protein. However, it fails a mandatory requirement: it lacks 'exact foods, portions, and timing.' The meal descriptions are templates rather than a complete 1-day plan with specific quantities (e.g., '3 eggs, 50g oats, 150g Greek yogurt' with actual meal totals), and meal timing is vague without specific clock times. This prevents someone from directly executing the plan. The generic structure undermines the 'compact, concise 1 day meal plan' requirement.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

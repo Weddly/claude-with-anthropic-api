@@ -1,0 +1,65 @@
+[
+  {
+    "output": "# Pre-Match & Recovery Nutrition Plan for Soccer\n\n## **Pre-Match Meal (2-3 hours before)**\n- **Pasta or rice** with tomato-based sauce\n- **Vegan protein**: tofu, lentils, or chickpeas\n- **Fruit**: banana or berries\n- **Hydration**: water or sports drink\n\n*Goal: Easily digestible carbs + moderate protein*\n\n## **1-2 Hours Before Match**\n- Banana with almond butter\n- Energy bar (vegan)\n- Water or electrolyte drink\n\n## **During Match**\n- Water regularly\n- Sports drink (if match >60 min)\n\n## **Post-Match Recovery (within 30-60 min)**\n- **Carbs + Protein**: smoothie bowl with plant-based protein powder, oats, banana, berries\n- Or: hummus wrap with veggies + fruit\n- **Rehydration**: water + electrolytes\n\n## **General Daily Nutrition**\n- **Protein sources**: lentils, beans, tofu, tempeh, nuts, seeds (2-3 servings daily)\n- **Carbs**: whole grains, sweet potatoes, oats\n- **Healthy fats**: avocado, nuts, olive oil\n- **Micronutrients**: B12 supplement, iron-rich foods (spinach, fortified cereals)\n\n---\n\n**Calorie estimate**: ~2,400-2,600 cal/day (adjust based on training intensity)\n\nWould you like specific meal recipes?",
+    "test_case": {
+      "prompt_inputs": {
+        "height": "178",
+        "weight": "72",
+        "goal": "Pre-match energy and recovery for soccer performance",
+        "restrictions": "vegan"
+      },
+      "solution_criteria": [
+        "All meals and snacks are 100% vegan with no animal products",
+        "Total daily macronutrients support athletic performance (adequate protein, carbohydrates, and healthy fats for a 72kg soccer player)",
+        "Includes iron, B12, and calcium sources to address common vegan micronutrient gaps",
+        "Plan is compact and concise (1 day format with 3-4 meals/snacks)"
+      ],
+      "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+      "scenario": "Testing with a sport-specific dietary restriction (vegan soccer player) to verify the meal plan maintains athletic performance nutrition standards while accommodating ethical dietary preferences and ensuring adequate micronutrient coverage"
+    },
+    "score": 3,
+    "reasoning": "The solution violates all three mandatory requirements. While it demonstrates good nutritional knowledge and meets the secondary criteria (vegan compliance, addressing micronutrients, athletic performance focus), it fails to deliver the essential structural components: (1) it lacks daily caloric total specificity and only estimates a range, (2) it provides no macronutrient breakdown in grams, and (3) it does not include exact foods with portions and clear timing for a complete 1-day meal plan. The use of 'or' throughout (pasta or rice, tofu or lentils) creates ambiguity rather than a concrete plan. A proper response would specify exact meals like '200g cooked pasta with 150g lentil ragu' at specific times with calculated macros totaling precise daily targets."
+  },
+  {
+    "output": "# Marathon Training Nutrition Plan (Vegetarian, Nut-Free)\n\n## Daily Calorie Needs\nAt 180cm, 72kg with endurance training: **~2,800-3,200 calories/day** (adjust based on training intensity)\n\n## Macronutrient Targets\n- **Carbohydrates**: 55-60% (critical for endurance) = 385-480g/day\n- **Protein**: 15-20% (muscle repair) = 105-160g/day  \n- **Fat**: 20-25% (energy) = 60-90g/day\n\n## Key Foods by Category\n\n### **Carbohydrate Loading (Primary Focus)**\n- Whole grains: oats, brown rice, quinoa, whole wheat pasta\n- Legumes: lentils, chickpeas, beans (excellent protein + carbs)\n- Starchy vegetables: sweet potatoes, regular potatoes\n- Fruits: bananas, dates, dried fruits, berries\n\n### **Protein Sources**\n- Legumes (lentils, chickpeas, black beans)\n- Greek yogurt, cottage cheese, milk\n- Tofu, tempeh, edamame\n- Whole grain pasta\n- Eggs (if accepted)\n\n### **Healthy Fats**\n- Olive oil, avocado oil\n- Seeds: sunflower, pumpkin, sesame\n- Whole grains, legumes\n- Vegetable-based sources\n\n### **Pre/During/Post-Run**\n- **Pre-run**: Banana + oatmeal (1-2 hours before)\n- **During** (long runs): Dates, energy gels, sports drinks\n- **Post-run**: Lentil pasta + Greek yogurt within 30-60 mins\n\n**Adjust portions based on training volume and individual response.**",
+    "test_case": {
+      "prompt_inputs": {
+        "height": "180",
+        "weight": "72",
+        "goal": "Marathon training with carbohydrate loading for endurance performance",
+        "restrictions": "Vegetarian, no nuts"
+      },
+      "solution_criteria": [
+        "Meal plan contains 4-5 meals/snacks with appropriate timing around training sessions",
+        "Total daily calories support high-endurance athlete needs (approximately 3,000-3,500 calories)",
+        "Carbohydrates comprise 55-65% of total calories with emphasis on complex carbs",
+        "All meals comply with vegetarian and nut-free restrictions"
+      ],
+      "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+      "scenario": "Testing with a high-endurance athlete (marathon runner) requiring high caloric intake and carbohydrate loading, ensuring the meal plan balances energy needs with practical meal timing around training sessions"
+    },
+    "score": 3,
+    "reasoning": "The solution provides excellent foundational nutritional guidance and correctly addresses the athlete's profile, restrictions, and goal. However, it fundamentally fails to meet all three mandatory requirements. The output reads as a general nutrition framework rather than a complete 1-day meal plan. It lacks: (1) actual meals with exact foods and portions structured across 4-5 eating occasions, (2) a calculated daily caloric total, and (3) a macronutrient breakdown for the specific meals proposed. While the content is accurate and helpful, the task explicitly requires a 'compact, concise 1 day meal plan' with specific meals and timing, which this solution does not deliver."
+  },
+  {
+    "output": "# Nutrition Plan for Muscle Building & Strength\n\n## Daily Calorie Target\n**~3,000-3,200 calories/day** (slight surplus for muscle growth)\n\n---\n\n## Macronutrient Breakdown\n\n| Macro | Target | Notes |\n|-------|--------|-------|\n| **Protein** | 165-180g | ~2.0-2.2g per kg bodyweight |\n| **Carbs** | 375-420g | Fuel for training & recovery |\n| **Fat** | 90-110g | ~25-30% of calories |\n\n---\n\n## Meal Structure (Example)\n\n### **Breakfast** (~600 cal)\n- Eggs (3-4) + oats with berries\n- Greek yogurt with granola\n- Whole grain toast with almond butter\n\n### **Snack 1** (~300 cal)\n- Protein shake + banana + peanut butter\n- Or: Cottage cheese + fruit\n\n### **Lunch** (~700 cal)\n- Lean protein (chicken, fish, beef): 180g\n- Brown rice or sweet potato\n- Vegetables\n\n### **Snack 2** (~300 cal)\n- Trail mix, protein bar, or yogurt-based option\n\n### **Dinner** (~700 cal)\n- Lean protein: 180g\n- Pasta or rice\n- Salad with olive oil\n\n### **Optional Evening** (~200 cal)\n- Casein protein or Greek yogurt\n\n---\n\n## Key Principles\n\u2713 **Eat every 3-4 hours** to maintain anabolic state  \n\u2713 **Post-workout**: Carbs + protein within 1-2 hours  \n\u2713 **Prioritize whole foods** (80-90%)  \n\u2713 **Stay hydrated** (3-4L daily)  \n\u2713 **Track & adjust** based on weekly progress\n\nWould you like specific meal recommendations or a detailed shopping list?",
+    "test_case": {
+      "prompt_inputs": {
+        "height": "178 cm",
+        "weight": "82 kg",
+        "goal": "Build muscle and maximize strength gains while maintaining athletic performance",
+        "restrictions": "None"
+      },
+      "solution_criteria": [
+        "Meal plan is formatted as a single day with clear meal timing, including pre/post-workout nutrition",
+        "Protein intake is prioritized with high amounts per meal (minimum 30g per main meal) supporting muscle recovery",
+        "Macronutrient ratios emphasize protein while maintaining adequate carbohydrates for performance and fats for hormone production",
+        "Plan is compact and concise (5-7 meals/snacks maximum)"
+      ],
+      "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+      "scenario": "Testing with a strength/power athlete (weightlifter) with specific macronutrient ratios emphasizing protein intake and muscle recovery, while accommodating pre/post-workout nutrition windows"
+    },
+    "score": 4,
+    "reasoning": "The solution provides a solid framework with correct daily calories, appropriate macronutrient ratios, and prioritized protein. However, it fails a mandatory requirement: it lacks 'exact foods, portions, and timing.' The meal descriptions are templates rather than a complete 1-day plan with specific quantities (e.g., '3 eggs, 50g oats, 150g Greek yogurt' with actual meal totals), and meal timing is vague without specific clock times. This prevents someone from directly executing the plan. The generic structure undermines the 'compact, concise 1 day meal plan' requirement."
+  }
+]

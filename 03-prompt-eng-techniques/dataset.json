@@ -1,0 +1,50 @@
+[
+  {
+    "prompt_inputs": {
+      "height": "180",
+      "weight": "72",
+      "goal": "Marathon training with carbohydrate loading for endurance performance",
+      "restrictions": "Vegetarian, no nuts"
+    },
+    "solution_criteria": [
+      "Meal plan contains 4-5 meals/snacks with appropriate timing around training sessions",
+      "Total daily calories support high-endurance athlete needs (approximately 3,000-3,500 calories)",
+      "Carbohydrates comprise 55-65% of total calories with emphasis on complex carbs",
+      "All meals comply with vegetarian and nut-free restrictions"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with a high-endurance athlete (marathon runner) requiring high caloric intake and carbohydrate loading, ensuring the meal plan balances energy needs with practical meal timing around training sessions"
+  },
+  {
+    "prompt_inputs": {
+      "height": "178",
+      "weight": "72",
+      "goal": "Pre-match energy and recovery for soccer performance",
+      "restrictions": "vegan"
+    },
+    "solution_criteria": [
+      "All meals and snacks are 100% vegan with no animal products",
+      "Total daily macronutrients support athletic performance (adequate protein, carbohydrates, and healthy fats for a 72kg soccer player)",
+      "Includes iron, B12, and calcium sources to address common vegan micronutrient gaps",
+      "Plan is compact and concise (1 day format with 3-4 meals/snacks)"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with a sport-specific dietary restriction (vegan soccer player) to verify the meal plan maintains athletic performance nutrition standards while accommodating ethical dietary preferences and ensuring adequate micronutrient coverage"
+  },
+  {
+    "prompt_inputs": {
+      "height": "178 cm",
+      "weight": "82 kg",
+      "goal": "Build muscle and maximize strength gains while maintaining athletic performance",
+      "restrictions": "None"
+    },
+    "solution_criteria": [
+      "Meal plan is formatted as a single day with clear meal timing, including pre/post-workout nutrition",
+      "Protein intake is prioritized with high amounts per meal (minimum 30g per main meal) supporting muscle recovery",
+      "Macronutrient ratios emphasize protein while maintaining adequate carbohydrates for performance and fats for hormone production",
+      "Plan is compact and concise (5-7 meals/snacks maximum)"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete",
+    "scenario": "Testing with a strength/power athlete (weightlifter) with specific macronutrient ratios emphasizing protein intake and muscle recovery, while accommodating pre/post-workout nutrition windows"
+  }
+]
