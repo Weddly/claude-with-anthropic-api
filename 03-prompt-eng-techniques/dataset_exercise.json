@@ -1,0 +1,51 @@
+[
+  {
+    "prompt_inputs": {
+      "content": "Recent empirical studies demonstrate how social capital mechanisms influence economic mobility through psychological pathways. Bourdieu's cultural capital theory intersects with behavioral economics findings on decision-making under uncertainty, where individuals from disadvantaged socioeconomic backgrounds exhibit lower risk-taking propensities partly due to chronic stress and anxiety. Simultaneously, sociological research on network effects reveals that weak ties provide access to job opportunities and information resources, yet these advantages remain unevenly distributed across class lines. The psychological construct of locus of control mediates the relationship between network-based opportunities and actual economic outcomes, suggesting that interventions targeting beliefs about agency could amplify the structural benefits of social networks."
+    },
+    "solution_criteria": [
+      "All distinct topics are identified without omitting major areas covered (social capital, cultural capital, behavioral economics, socioeconomic status, psychological constructs, network effects)",
+      "Topics are separated into distinct array entries despite overlapping disciplinary boundaries",
+      "Extracted topics accurately reflect the passage's core subject matter rather than minor tangential mentions"
+    ],
+    "task_description": "Extract topics of a passage of text from a scholarly article into a JSON array of strings",
+    "scenario": "Testing with an interdisciplinary social science passage containing overlapping topics (psychology, sociology, economics) to verify accurate topic distinction and boundary handling"
+  },
+  {
+    "prompt_inputs": {
+      "content": "This study investigates the efficacy of CRISPR-Cas9 gene editing combined with RNA-sequencing (RNA-seq) analysis to identify dysregulated pathways in triple-negative breast cancer (TNBC) cell lines. We employed clustered regularly interspaced short palindromic repeats (CRISPR) technology to perform targeted knockdowns of suspected oncogenic drivers, followed by high-throughput transcriptomic profiling using next-generation sequencing (NGS). Differential gene expression analysis was conducted using DESeq2 normalization and pathway enrichment analysis via KEGG databases. Our methodology integrated chromatin immunoprecipitation sequencing (ChIP-seq) data to validate transcription factor binding sites. Results demonstrated significant upregulation of PI3K/AKT/mTOR signaling cascades and identified novel STAT3-mediated regulatory networks. Machine learning classification algorithms (random forest, support vector machines) achieved 94% accuracy in predicting treatment response to combination chemotherapy and targeted kinase inhibitors. These findings provide mechanistic insights into TNBC heterogeneity and have implications for precision oncology approaches in personalized medicine strategies."
+    },
+    "solution_criteria": [
+      "Extracts primary research methodologies (CRISPR-Cas9, RNA-seq, ChIP-seq, NGS, DESeq2) as distinct topics without fragmenting into individual technical steps",
+      "Identifies biological/disease-specific topics (triple-negative breast cancer, oncogenic pathways, PI3K/AKT/mTOR signaling) without excessive over-segmentation",
+      "Includes computational and analytical approaches (machine learning, pathway enrichment analysis) as consolidated topics",
+      "Avoids treating acronyms as separate topics while ensuring all major domain concepts are represented"
+    ],
+    "task_description": "Extract topics of a passage of text from a scholarly article into a JSON array of strings",
+    "scenario": "Testing with a highly technical STEM abstract containing domain-specific jargon, acronyms, and methodological terms to ensure precise topic extraction without over-segmentation"
+  },
+  {
+    "prompt_inputs": {
+      "content": "The Renaissance represented a profound cultural reassessment of humanity's place in the cosmos, fundamentally challenging medieval theological frameworks through the revival of classical learning. This intellectual movement, catalyzed by the fall of Constantinople and the subsequent migration of Greek scholars to Western Europe, catalyzed a paradigm shift in epistemology that privileged empirical observation over scholastic authority. The recovery of texts by Plato and Aristotle inspired competing philosophical schools, while patronage networks centered in Florence and Venice transformed artistic production into vehicles for exploring perspective, anatomy, and the human condition itself. This period witnessed the emergence of secular humanism as a counterforce to clerical dominance, reshaping social hierarchies and establishing lay intellectual authority. The cultural significance of this transformation extended beyond aesthetics into political theory, economic practice, and the eventual scientific revolution, as the emphasis on human potential and rational inquiry displaced exclusively theological explanations for natural phenomena."
+    },
+    "solution_criteria": [
+      "Extracts abstract conceptual topics (e.g., intellectual movement, paradigm shift, epistemology) rather than only named entities like proper nouns",
+      "Captures thematic topics related to cultural and historical significance (e.g., secularism, humanism, authority, transformation)",
+      "Identifies overarching philosophical and cultural domains discussed in the passage"
+    ],
+    "task_description": "Extract topics of a passage of text from a scholarly article into a JSON array of strings",
+    "scenario": "Testing with a humanities passage discussing historical events and their cultural significance to verify handling of abstract concepts and thematic topics rather than just named entities"
+  },
+  {
+    "prompt_inputs": {
+      "content": "This study examines the role of CRISPR-Cas9 gene editing technology in correcting mutations associated with sickle cell disease. We employed ex vivo editing of patient-derived hematopoietic stem cells, introducing precise modifications to the beta-globin gene locus. Our results demonstrated a 94% editing efficiency in target cells, with successful differentiation into functional erythrocytes expressing normal hemoglobin levels. The edited cells showed enhanced oxygen-carrying capacity and resistance to sickling under hypoxic conditions when tested in vitro. These findings provide evidence for the therapeutic potential of CRISPR-based interventions in monogenic blood disorders."
+    },
+    "solution_criteria": [
+      "Identifies the primary topic (CRISPR gene editing for sickle cell disease treatment) without artificially fragmenting it",
+      "Avoids excessive topic proliferation; returns a focused array reflecting the singular research focus rather than listing every technical detail as separate topics",
+      "Recognizes the core subject matter and experimental approach as the central topic(s)"
+    ],
+    "task_description": "Extract topics of a passage of text from a scholarly article into a JSON array of strings",
+    "scenario": "Testing with a short, narrowly-focused passage on a single topic to verify the prompt doesn't artificially inflate topic count and correctly identifies the core subject matter"
+  }
+]
