@@ -1,17 +1,17 @@
 [
   {
-    "task": "Parse an AWS S3 bucket name from an S3 URI in the format 's3://bucket-name/key/path'. Extract only the bucket name.",
+    "task": "Parse an AWS S3 bucket name and object key from an S3 URI in the format 's3://bucket-name/path/to/object'. Extract both the bucket name and the full object key.",
     "format": "regex",
-    "solution_criteria": "A regular expression that matches S3 URIs and captures the bucket name (the part between 's3://' and the first '/'), ignoring the object key path."
+    "solution_criteria": "The regex should correctly capture the bucket name and object key separately, handling paths with multiple slashes and special characters (hyphens, underscores, dots) in bucket names and object keys."
   },
   {
-    "task": "Create a Python function that takes an AWS IAM policy dictionary and returns a list of all the resource ARNs specified in the policy.",
+    "task": "Write a Python function that takes an AWS IAM policy document as a JSON string and returns a list of all AWS service actions (e.g., 's3:GetObject', 'dynamodb:Query') mentioned in the policy's Action field.",
     "format": "python",
-    "solution_criteria": "A function that iterates through all statements in an IAM policy and extracts unique resource ARNs, handling both string and array formats for the 'Resource' field."
+    "solution_criteria": "The function should parse JSON, handle both single actions and wildcard patterns, extract all unique actions from Action arrays/strings, and return them as a list."
   },
   {
-    "task": "Generate a valid AWS CloudFormation template JSON structure for creating an S3 bucket with versioning enabled and public access blocked.",
+    "task": "Create a JSON CloudWatch Log Group configuration object for an AWS Lambda function that logs to CloudWatch. Include retention policy (7 days), log stream prefix ('/aws/lambda/my-function'), and appropriate tags for environment tracking.",
     "format": "json",
-    "solution_criteria": "A valid CloudFormation template with correct AWSTemplateFormatVersion, Resources section containing an S3 bucket with VersioningConfiguration and PublicAccessBlockConfiguration properties properly configured."
+    "solution_criteria": "The JSON object should have valid CloudWatch Log Group structure with logGroupName, retentionInDays, kmsKeyId (optional), and tags properties properly formatted."
   }
 ]
