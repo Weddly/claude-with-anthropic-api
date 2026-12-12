@@ -117,7 +117,7 @@
                 </div>
                 <div class="stat-box">
                     <div>Average Score</div>
-                    <div class="stat-value">8.2 / 10</div>
+                    <div class="stat-value">9.2 / 10</div>
                 </div>
                 <div class="stat-box">
                     <div>Pass Rate (≥7)</div>
@@ -146,9 +146,9 @@
                 <td class="output"><pre>```json
 [
   "Deep learning architectures",
-  "Artificial intelligence applications",
+  "Artificial intelligence",
   "Convolutional neural networks (CNNs)",
-  "Computer vision tasks",
+  "Computer vision",
   "Recurrent neural networks (RNNs)",
   "Transformer models",
   "Natural language processing",
@@ -166,8 +166,8 @@
   "Optimal control policies"
 ]
 ```</pre></td>
-                <td class="score-col"><span class="score score-medium">7</span></td>
-                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the article with no extraneous commentary. However, it has a notable deficiency against the secondary criteria of avoiding redundancy. Including both broad topics like 'Artificial intelligence applications' alongside highly specific sub-topics creates unnecessary granularity levels that could have been consolidated. The solution extracts most substantive topics mentioned in the passage, but the redundancy issue and missing thematic elements from the article title represent moderate departures from the secondary criteria. The core extraction is sound and comprehensive, but the granularity management could be refined.</td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully complies with all mandatory requirements: it returns a valid JSON array of strings containing topics from the passage with no extra commentary. It successfully meets the secondary criteria by extracting both broad and specific topics, avoiding significant redundancy, and including application domains and technical methods. The extraction is thorough and well-organized. The only minor issue is the inclusion of 'Optimal control policies,' which is more of a technique outcome than a standalone topic worthy of extraction at the same level as the others. This is a minimal flaw in an otherwise excellent extraction.</td>
             </tr>
         
             <tr>
@@ -176,14 +176,13 @@
                 <td class="criteria">• Identifies at least 4 distinct topics spanning environmental science and economics domains<br>• Separates topics logically without over-combining or over-fragmenting (e.g., 'fishing economics' vs. 'marine ecosystem decline' as distinct topics)<br>• Captures policy and social dimensions alongside biological and economic elements<br>• Returns output as a JSON array of strings with clear, concise topic labels</td>
                 <td class="output"><pre>```json
 [
+  "Marine ecosystem decline",
   "Overfishing",
-  "Marine ecosystems decline",
   "Economic ramifications",
   "Coastal communities",
-  "Fishing industries",
-  "Open-access models",
-  "Fish stocks depletion",
-  "Exponential depletion rates",
+  "Open-access fishing models",
+  "Fish stock depletion",
+  "Harvest levels",
   "Market-based conservation mechanisms",
   "Tradable fishing quotas",
   "Biological sustainability",
@@ -191,17 +190,19 @@
   "Socioeconomic factors",
   "Small-scale fishers",
   "Capital acquisition",
+  "Quota acquisition",
   "Intergenerational equity",
   "Resource distribution",
   "Climate-driven shifts",
   "Ocean temperature patterns",
   "Fish migration routes",
   "Ecological management",
-  "Economic forecasting"
+  "Economic forecasting",
+  "Dependent industries"
 ]
 ```</pre></td>
-                <td class="score-col"><span class="score score-medium">7</span></td>
-                <td class="reasoning">The solution fully satisfies all mandatory requirements: it is a valid JSON array of strings containing only topic labels with no commentary. It clearly exceeds the minimum of 4 distinct topics and successfully spans environmental and economic domains with inclusion of policy and social dimensions. However, the solution demonstrates over-fragmentation that violates the secondary criterion of logical separation without over-fragmenting. While 22 topics are technically distinct, several represent redundant or closely-related concepts that could be reasonably consolidated. The solution prioritizes comprehensiveness over the requested balance between logical separation and appropriate granularity, placing it in the upper-middle range rather than near-perfect performance.</td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it provides a valid JSON array of strings with only topic labels and no additional commentary. It exceeds the secondary criteria by identifying far more than 4 distinct topics spanning both domains, capturing policy/social dimensions (intergenerational equity, socioeconomic factors, small-scale fishers), biological elements (marine ecosystem decline, fish stock depletion, fish migration routes), and economic elements (market-based mechanisms, tradable quotas, economic forecasting). The topics are logically separated without inappropriate over-combining. While the list is somewhat granular and contains minor redundancies, this represents a minor deviation from optimal topic extraction rather than a failure to meet stated criteria. The solution demonstrates strong comprehension of the passage's multifaceted nature.</td>
             </tr>
         
             <tr>
@@ -234,7 +235,7 @@
 ]
 ```</pre></td>
                 <td class="score-col"><span class="score score-high">10</span></td>
-                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the passage with no duplicates and no extra commentary. It exceeds all secondary criteria substantially—recognizing all domain-specific terms and acronyms as distinct topics, identifying multiple technical concepts, and providing 21 topics well above the minimum requirement of 8. The extraction is thorough and contextually appropriate for a scholarly article on CRISPR gene editing. Minor quibbles about whether certain entries are topics versus descriptive phrases do not constitute violations of the stated criteria.</td>
+                <td class="reasoning">The solution fully complies with all mandatory requirements: it provides a valid JSON array of strings containing only topics without commentary, with no duplicates, and nothing else in the response. It exceeds the minimum of 8 distinct topics with 21 topics total. All secondary criteria are met - domain-specific terms and acronyms are recognized and extracted as distinct topics, and technical concepts are properly identified. The extraction is accurate and comprehensive, capturing the key themes from the passage about CRISPR technologies, delivery mechanisms, and therapeutic applications. Minor imperfections in topic granularity do not detract from the overall quality.</td>
             </tr>
         
             <tr>
@@ -243,13 +244,12 @@
                 <td class="criteria">• Captures both explicit topics (automation, employment, productivity) and implied conceptual themes (technological disruption, labor displacement, policy, skill adaptation)<br>• Reflects the contested nature of the passage by identifying competing perspectives as distinct topics rather than resolving them into a single consensus topic<br>• Avoids over-interpretation while including higher-order themes that emerge from multiple perspectives (e.g., technological change, labor market transformation)</td>
                 <td class="output"><pre>```json
 [
-  "Artificial intelligence",
-  "Labor market impact",
-  "Structural unemployment",
+  "Artificial Intelligence",
+  "Labor Market Dynamics",
   "AI-driven automation",
+  "Structural unemployment",
   "Job displacement",
   "Manufacturing sectors",
-  "Industrial revolutions",
   "Technological disruption",
   "Employment categories",
   "Productivity",
@@ -259,11 +259,12 @@
   "Ethical governance",
   "Policy interventions",
   "Skill adaptation",
-  "Technological diffusion"
+  "Technological diffusion",
+  "Industrial revolutions"
 ]
 ```</pre></td>
                 <td class="score-col"><span class="score score-high">9</span></td>
-                <td class="reasoning">The solution fully complies with all mandatory requirements: it presents a valid JSON array of strings containing only topic names without commentary. Regarding secondary criteria, it effectively captures both explicit topics (artificial intelligence, labor markets, automation, job displacement) and implied conceptual themes (policy interventions, skill adaptation, technological diffusion). It reflects the contested nature of the passage by identifying competing mechanisms (job displacement vs. employment generation) as distinct topics rather than resolving them into false consensus. The extraction avoids over-interpretation while including higher-order themes like 'technological disruption' and 'technological diffusion' that emerge from multiple perspectives. The 17 topics are well-balanced and directly traceable to the source material.</td>
+                <td class="reasoning">The solution fully complies with all mandatory requirements: it is a valid JSON array of strings containing only topics without commentary. It meets all three secondary criteria by capturing both explicit and implicit topics, reflecting the contested theoretical frameworks, and including higher-order themes. The extraction is thorough and contextually appropriate. The minor weaknesses regarding industrial revolutions (a supporting reference rather than primary topic) and potential omission of employment generation as a distinct perspective do not significantly detract from an otherwise strong extraction that accurately represents the passage's core conceptual landscape.</td>
             </tr>
         
             </tbody>
