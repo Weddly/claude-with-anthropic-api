@@ -117,11 +117,11 @@
                 </div>
                 <div class="stat-box">
                     <div>Average Score</div>
-                    <div class="stat-value">2.0 / 10</div>
+                    <div class="stat-value">8.2 / 10</div>
                 </div>
                 <div class="stat-box">
                     <div>Pass Rate (≥7)</div>
-                    <div class="stat-value">0.0%</div>
+                    <div class="stat-value">100.0%</div>
                 </div>
             </div>
         </div>
@@ -140,145 +140,130 @@
             <tbody>
     
             <tr>
-                <td>Testing with an interdisciplinary social science passage containing overlapping topics (psychology, sociology, economics) to verify accurate topic distinction and boundary handling</td>
-                <td class="prompt-inputs"><strong>content:</strong> Recent empirical studies demonstrate how social capital mechanisms influence economic mobility through psychological pathways. Bourdieu's cultural capital theory intersects with behavioral economics findings on decision-making under uncertainty, where individuals from disadvantaged socioeconomic backgrounds exhibit lower risk-taking propensities partly due to chronic stress and anxiety. Simultaneously, sociological research on network effects reveals that weak ties provide access to job opportunities and information resources, yet these advantages remain unevenly distributed across class lines. The psychological construct of locus of control mediates the relationship between network-based opportunities and actual economic outcomes, suggesting that interventions targeting beliefs about agency could amplify the structural benefits of social networks.</td>
-                <td class="criteria">• All distinct topics are identified without omitting major areas covered (social capital, cultural capital, behavioral economics, socioeconomic status, psychological constructs, network effects)<br>• Topics are separated into distinct array entries despite overlapping disciplinary boundaries<br>• Extracted topics accurately reflect the passage's core subject matter rather than minor tangential mentions</td>
-                <td class="output"><pre># Topics in this passage:
-
-1. **Social Capital** - mechanisms and their economic effects
-
-2. **Economic Mobility** - how people move between socioeconomic levels
-
-3. **Cultural Capital Theory** (Bourdieu) - how cultural assets influence outcomes
-
-4. **Behavioral Economics** - decision-making patterns, particularly under uncertainty
-
-5. **Socioeconomic Status/Class** - disadvantage and inequality across class lines
-
-6. **Psychological Factors:**
-   - Chronic stress and anxiety
-   - Risk-taking behavior
-   - Locus of control (sense of agency/control over outcomes)
-
-7. **Network Effects** - how social connections influence opportunities
-
-8. **Weak Ties** - informal connections that provide job/information access
-
-9. **Inequality/Distribution** - uneven access to network advantages
-
-10. **Intervention/Policy** - strategies to change beliefs about agency and improve outcomes
-
-**Central theme:** The passage explores how psychological factors (stress, beliefs, risk aversion) interact with structural factors (networks, social capital) to affect economic mobility, particularly for disadvantaged groups.</pre></td>
-                <td class="score-col"><span class="score score-low">2</span></td>
-                <td class="reasoning">The solution demonstrates strong understanding of the passage content and identifies appropriate topics. However, it fundamentally fails the mandatory requirements by: (1) not presenting the output as a pure JSON array of strings, (2) including extensive commentary and explanatory text beyond the array, and (3) adding descriptive phrases to topic strings rather than keeping them as standalone topic names. The task explicitly requires 'JSON array and nothing else' with 'only a topic without any extra commentary.' This is an automatic failure regardless of content quality.</td>
+                <td>Testing with a passage containing overlapping or nested topics (e.g., 'machine learning' as a subtopic of 'artificial intelligence') to assess whether the prompt extracts topics at appropriate granularity levels</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent advances in deep learning architectures have revolutionized artificial intelligence applications across multiple domains. Convolutional neural networks (CNNs) have become the standard approach for computer vision tasks, while recurrent neural networks (RNNs) and transformer models dominate natural language processing. Within machine learning more broadly, supervised learning methods like gradient boosting have achieved state-of-the-art results in tabular data prediction, whereas unsupervised learning techniques such as clustering and dimensionality reduction remain essential for exploratory data analysis. The intersection of deep learning and reinforcement learning has produced breakthrough results in robotics and game-playing agents, demonstrating how artificial intelligence can learn optimal control policies without explicit human guidance.<br><strong>area:</strong> Computer Science / Artificial Intelligence<br><strong>article_title:</strong> Hierarchical Approaches in Modern Machine Learning: A Comparative Analysis of Deep Learning Methods</td>
+                <td class="criteria">• Extracts both broad topics (artificial intelligence, machine learning) and specific subtopics (deep learning, CNNs, RNNs, transformers, supervised/unsupervised learning, reinforcement learning)<br>• Avoids redundancy by not listing the same topic at multiple granularity levels when only one level is appropriate<br>• Includes application domains (computer vision, natural language processing, robotics) and technical methods (gradient boosting, clustering, dimensionality reduction) as distinct topics<br>• Returns results as a JSON array of strings</td>
+                <td class="output"><pre>```json
+[
+  "Deep learning architectures",
+  "Artificial intelligence applications",
+  "Convolutional neural networks (CNNs)",
+  "Computer vision tasks",
+  "Recurrent neural networks (RNNs)",
+  "Transformer models",
+  "Natural language processing",
+  "Machine learning",
+  "Supervised learning",
+  "Gradient boosting",
+  "Tabular data prediction",
+  "Unsupervised learning",
+  "Clustering",
+  "Dimensionality reduction",
+  "Exploratory data analysis",
+  "Reinforcement learning",
+  "Robotics",
+  "Game-playing agents",
+  "Optimal control policies"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the article with no extraneous commentary. However, it has a notable deficiency against the secondary criteria of avoiding redundancy. Including both broad topics like 'Artificial intelligence applications' alongside highly specific sub-topics creates unnecessary granularity levels that could have been consolidated. The solution extracts most substantive topics mentioned in the passage, but the redundancy issue and missing thematic elements from the article title represent moderate departures from the secondary criteria. The core extraction is sound and comprehensive, but the granularity management could be refined.</td>
             </tr>
         
             <tr>
-                <td>Testing with a highly technical STEM abstract containing domain-specific jargon, acronyms, and methodological terms to ensure precise topic extraction without over-segmentation</td>
-                <td class="prompt-inputs"><strong>content:</strong> This study investigates the efficacy of CRISPR-Cas9 gene editing combined with RNA-sequencing (RNA-seq) analysis to identify dysregulated pathways in triple-negative breast cancer (TNBC) cell lines. We employed clustered regularly interspaced short palindromic repeats (CRISPR) technology to perform targeted knockdowns of suspected oncogenic drivers, followed by high-throughput transcriptomic profiling using next-generation sequencing (NGS). Differential gene expression analysis was conducted using DESeq2 normalization and pathway enrichment analysis via KEGG databases. Our methodology integrated chromatin immunoprecipitation sequencing (ChIP-seq) data to validate transcription factor binding sites. Results demonstrated significant upregulation of PI3K/AKT/mTOR signaling cascades and identified novel STAT3-mediated regulatory networks. Machine learning classification algorithms (random forest, support vector machines) achieved 94% accuracy in predicting treatment response to combination chemotherapy and targeted kinase inhibitors. These findings provide mechanistic insights into TNBC heterogeneity and have implications for precision oncology approaches in personalized medicine strategies.</td>
-                <td class="criteria">• Extracts primary research methodologies (CRISPR-Cas9, RNA-seq, ChIP-seq, NGS, DESeq2) as distinct topics without fragmenting into individual technical steps<br>• Identifies biological/disease-specific topics (triple-negative breast cancer, oncogenic pathways, PI3K/AKT/mTOR signaling) without excessive over-segmentation<br>• Includes computational and analytical approaches (machine learning, pathway enrichment analysis) as consolidated topics<br>• Avoids treating acronyms as separate topics while ensuring all major domain concepts are represented</td>
-                <td class="output"><pre># Topics in This Study
-
-## **Main Research Focus**
-- Triple-negative breast cancer (TNBC)
-- Gene editing and cancer biology
-- Precision oncology/personalized medicine
-
-## **Methodologies**
-- CRISPR-Cas9 gene editing
-- RNA-sequencing (RNA-seq)
-- Next-generation sequencing (NGS)
-- ChIP-seq (chromatin immunoprecipitation sequencing)
-- Machine learning/artificial intelligence
-
-## **Analytical Techniques**
-- Differential gene expression analysis
-- Pathway enrichment analysis
-- Transcriptome profiling
-- Classification algorithms (random forest, support vector machines)
-
-## **Biological Findings**
-- Oncogenic driver identification
-- Dysregulated signaling pathways (PI3K/AKT/mTOR)
-- Transcription factor networks (STAT3-mediated)
-- Cancer heterogeneity
-- Treatment response prediction
-
-## **Clinical Applications**
-- Drug response prediction
-- Chemotherapy efficacy
-- Targeted kinase inhibitor therapy
-- Personalized medicine strategies</pre></td>
-                <td class="score-col"><span class="score score-low">2</span></td>
-                <td class="reasoning">The solution demonstrates strong understanding of the secondary criteria by properly consolidating methodologies, avoiding acronym fragmentation, and capturing the full scope of research topics. However, it fails all mandatory requirements: (1) the response is not a JSON array of strings, (2) it contains extensive commentary and formatting beyond topic strings, and (3) it includes extra information within topic strings. The task explicitly requires 'JSON array and nothing else,' making the markdown-formatted response with headers and explanatory text a fundamental violation regardless of content quality.</td>
+                <td>Testing with an interdisciplinary passage combining multiple fields (e.g., environmental science + economics) to verify the prompt correctly identifies and separates distinct topic areas</td>
+                <td class="prompt-inputs"><strong>content:</strong> The decline of marine ecosystems due to overfishing has significant economic ramifications for coastal communities. While fishing industries traditionally operated on open-access models, recent ecological research demonstrates that fish stocks deplete at exponential rates under current harvest levels. Market-based conservation mechanisms, such as tradable fishing quotas, attempt to balance biological sustainability with economic returns. However, these policies must account for socioeconomic factors affecting small-scale fishers who lack capital for quota acquisition, raising questions about intergenerational equity and resource distribution. Simultaneously, climate-driven shifts in ocean temperature patterns alter fish migration routes, further complicating both ecological management and economic forecasting for dependent industries.<br><strong>area:</strong> Environmental Economics and Marine Science<br><strong>article_title:</strong> Integrating Ecological Thresholds and Market Mechanisms in Fisheries Management Policy</td>
+                <td class="criteria">• Identifies at least 4 distinct topics spanning environmental science and economics domains<br>• Separates topics logically without over-combining or over-fragmenting (e.g., 'fishing economics' vs. 'marine ecosystem decline' as distinct topics)<br>• Captures policy and social dimensions alongside biological and economic elements<br>• Returns output as a JSON array of strings with clear, concise topic labels</td>
+                <td class="output"><pre>```json
+[
+  "Overfishing",
+  "Marine ecosystems decline",
+  "Economic ramifications",
+  "Coastal communities",
+  "Fishing industries",
+  "Open-access models",
+  "Fish stocks depletion",
+  "Exponential depletion rates",
+  "Market-based conservation mechanisms",
+  "Tradable fishing quotas",
+  "Biological sustainability",
+  "Economic returns",
+  "Socioeconomic factors",
+  "Small-scale fishers",
+  "Capital acquisition",
+  "Intergenerational equity",
+  "Resource distribution",
+  "Climate-driven shifts",
+  "Ocean temperature patterns",
+  "Fish migration routes",
+  "Ecological management",
+  "Economic forecasting"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it is a valid JSON array of strings containing only topic labels with no commentary. It clearly exceeds the minimum of 4 distinct topics and successfully spans environmental and economic domains with inclusion of policy and social dimensions. However, the solution demonstrates over-fragmentation that violates the secondary criterion of logical separation without over-fragmenting. While 22 topics are technically distinct, several represent redundant or closely-related concepts that could be reasonably consolidated. The solution prioritizes comprehensiveness over the requested balance between logical separation and appropriate granularity, placing it in the upper-middle range rather than near-perfect performance.</td>
             </tr>
         
             <tr>
-                <td>Testing with a humanities passage discussing historical events and their cultural significance to verify handling of abstract concepts and thematic topics rather than just named entities</td>
-                <td class="prompt-inputs"><strong>content:</strong> The Renaissance represented a profound cultural reassessment of humanity's place in the cosmos, fundamentally challenging medieval theological frameworks through the revival of classical learning. This intellectual movement, catalyzed by the fall of Constantinople and the subsequent migration of Greek scholars to Western Europe, catalyzed a paradigm shift in epistemology that privileged empirical observation over scholastic authority. The recovery of texts by Plato and Aristotle inspired competing philosophical schools, while patronage networks centered in Florence and Venice transformed artistic production into vehicles for exploring perspective, anatomy, and the human condition itself. This period witnessed the emergence of secular humanism as a counterforce to clerical dominance, reshaping social hierarchies and establishing lay intellectual authority. The cultural significance of this transformation extended beyond aesthetics into political theory, economic practice, and the eventual scientific revolution, as the emphasis on human potential and rational inquiry displaced exclusively theological explanations for natural phenomena.</td>
-                <td class="criteria">• Extracts abstract conceptual topics (e.g., intellectual movement, paradigm shift, epistemology) rather than only named entities like proper nouns<br>• Captures thematic topics related to cultural and historical significance (e.g., secularism, humanism, authority, transformation)<br>• Identifies overarching philosophical and cultural domains discussed in the passage</td>
-                <td class="output"><pre># Topics in this passage:
-
-1. **The Renaissance** - as a broad cultural and intellectual movement
-
-2. **Medieval vs. Renaissance worldviews** - the shift away from theological frameworks
-
-3. **Classical learning revival** - recovery of Greek and Roman texts (Plato, Aristotle)
-
-4. **Historical catalyst** - the fall of Constantinople and Greek scholar migration
-
-5. **Epistemology** - the shift from scholasticism to empirical observation
-
-6. **Philosophical schools** - competing interpretations of classical thought
-
-7. **Patronage and art** - Florence and Venice as cultural centers; art as exploration of perspective and anatomy
-
-8. **Secular humanism** - emphasis on human potential over religious authority
-
-9. **Social change** - reshaping of hierarchies and lay intellectual authority
-
-10. **Political theory** - new approaches to governance
-
-11. **Economic practice** - changes in economic thinking
-
-12. **Scientific Revolution** - the connection between Renaissance thought and later scientific developments
-
-13. **The human condition** - renewed focus on humanity itself
-
-**In short:** This passage covers the Renaissance as an intellectual and cultural transformation that emphasized humanism, classical learning, empirical observation, and human potential over medieval religious authority.</pre></td>
-                <td class="score-col"><span class="score score-low">2</span></td>
-                <td class="reasoning">While the solution demonstrates excellent understanding of the task and identifies genuinely relevant topics that meet the secondary criteria (abstract concepts, thematic topics, philosophical domains), it fundamentally fails all three mandatory requirements. The output is not a JSON array, contains extensive extra commentary beyond the topics themselves, and includes formatting elements (markdown, numbered lists, bold text, summary section) explicitly prohibited by the requirements. The mandatory requirements are crystal clear and non-negotiable, making this an automatic failure despite the quality of topic selection.</td>
+                <td>Testing with a highly specialized academic passage using domain-specific jargon and acronyms (e.g., molecular biology or quantum physics) to ensure technical terminology is properly recognized and formatted as distinct topics</td>
+                <td class="prompt-inputs"><strong>content:</strong> The CRISPR-Cas9 system has revolutionized gene editing through its ability to target specific DNA sequences with high precision. Recent advances in base editing, particularly adenine base editors (ABEs) and cytosine base editors (CBEs), enable direct conversion of nucleotides without double-strand breaks, thereby reducing off-target mutagenesis. The delivery of CRISPR components via adeno-associated viruses (AAVs) presents significant challenges in terms of packaging capacity and immunogenicity, prompting investigation into alternative delivery mechanisms including lipid nanoparticles (LNPs) and electroporation. Additionally, the therapeutic applications of CRISPR-Cas9 for treating genetic disorders such as sickle cell disease and β-thalassemia have entered clinical trials, while multiplexed editing approaches targeting multiple loci simultaneously show promise for polygenic diseases.<br><strong>area:</strong> Molecular Biology and Gene Therapy<br><strong>article_title:</strong> Advances in CRISPR-Based Gene Editing Technologies and Clinical Translation</td>
+                <td class="criteria">• All domain-specific terms and acronyms (CRISPR-Cas9, ABEs, CBEs, AAVs, LNPs) are recognized and extracted as distinct topics<br>• Technical concepts (base editing, off-target mutagenesis, multiplexed editing) are identified as separate topics<br>• Output is a valid JSON array of strings with no duplicates<br>• Response includes at least 8 distinct topics extracted from the passage</td>
+                <td class="output"><pre>```json
+[
+  "CRISPR-Cas9 system",
+  "Gene editing",
+  "DNA sequence targeting",
+  "Base editing",
+  "Adenine base editors (ABEs)",
+  "Cytosine base editors (CBEs)",
+  "Nucleotide conversion",
+  "Double-strand breaks",
+  "Off-target mutagenesis",
+  "CRISPR component delivery",
+  "Adeno-associated viruses (AAVs)",
+  "Packaging capacity",
+  "Immunogenicity",
+  "Lipid nanoparticles (LNPs)",
+  "Electroporation",
+  "Genetic disorders",
+  "Sickle cell disease",
+  "β-thalassemia",
+  "Clinical trials",
+  "Multiplexed editing",
+  "Polygenic diseases"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">10</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings containing topics from the passage with no duplicates and no extra commentary. It exceeds all secondary criteria substantially—recognizing all domain-specific terms and acronyms as distinct topics, identifying multiple technical concepts, and providing 21 topics well above the minimum requirement of 8. The extraction is thorough and contextually appropriate for a scholarly article on CRISPR gene editing. Minor quibbles about whether certain entries are topics versus descriptive phrases do not constitute violations of the stated criteria.</td>
             </tr>
         
             <tr>
-                <td>Testing with a short, narrowly-focused passage on a single topic to verify the prompt doesn't artificially inflate topic count and correctly identifies the core subject matter</td>
-                <td class="prompt-inputs"><strong>content:</strong> This study examines the role of CRISPR-Cas9 gene editing technology in correcting mutations associated with sickle cell disease. We employed ex vivo editing of patient-derived hematopoietic stem cells, introducing precise modifications to the beta-globin gene locus. Our results demonstrated a 94% editing efficiency in target cells, with successful differentiation into functional erythrocytes expressing normal hemoglobin levels. The edited cells showed enhanced oxygen-carrying capacity and resistance to sickling under hypoxic conditions when tested in vitro. These findings provide evidence for the therapeutic potential of CRISPR-based interventions in monogenic blood disorders.</td>
-                <td class="criteria">• Identifies the primary topic (CRISPR gene editing for sickle cell disease treatment) without artificially fragmenting it<br>• Avoids excessive topic proliferation; returns a focused array reflecting the singular research focus rather than listing every technical detail as separate topics<br>• Recognizes the core subject matter and experimental approach as the central topic(s)</td>
-                <td class="output"><pre># Topics in This Study
-
-1. **CRISPR-Cas9 Technology** - Gene editing tool and methodology
-
-2. **Sickle Cell Disease** - The genetic disorder being treated
-
-3. **Gene Therapy** - Therapeutic approach using genetic modification
-
-4. **Beta-Globin Gene** - The specific gene being targeted and edited
-
-5. **Hematopoietic Stem Cells** - The cell type being modified (blood-forming cells)
-
-6. **Ex Vivo Cell Editing** - Editing cells outside the body before reintroduction
-
-7. **Hemoglobin** - The protein being corrected/restored
-
-8. **Cell Differentiation** - The process of stem cells becoming mature blood cells (erythrocytes)
-
-9. **In Vitro Testing** - Laboratory-based functional validation
-
-10. **Monogenic Disorders** - Genetic diseases caused by a single gene mutation
-
-**Main Focus:** The application of CRISPR gene editing to correct the genetic mutation causing sickle cell disease</pre></td>
-                <td class="score-col"><span class="score score-low">2</span></td>
-                <td class="reasoning">The solution violates all three mandatory requirements: (1) it is not a JSON array of strings, (2) each entry contains extra commentary beyond the topic itself, and (3) the response includes substantial non-array content. While the topics identified are accurate and relevant to the passage, the format and presentation completely fail to meet the specified delivery requirements. The mandatory requirements explicitly state the response should be a JSON array containing only topic strings with nothing else, and this solution provides markdown-formatted text with descriptions and additional commentary instead.</td>
+                <td>Testing with a passage that discusses controversial or nuanced arguments with multiple competing perspectives to evaluate how the prompt handles topics that are implied or contested rather than explicitly stated</td>
+                <td class="prompt-inputs"><strong>content:</strong> The question of artificial intelligence's impact on labor markets remains contested among economists. Some scholars argue that AI-driven automation will create significant structural unemployment, pointing to historical precedent from industrial revolutions and citing studies showing job displacement in manufacturing sectors. Conversely, others contend that technological disruption has historically generated new employment categories and increased overall productivity, suggesting fears of permanent job loss are unfounded. A third perspective emerges from labor economists who acknowledge both mechanisms simultaneously operate: while certain routine cognitive tasks face obsolescence, complementary roles in AI oversight, training, and ethical governance may proliferate. The resolution hinges on largely unpredictable factors including policy interventions, skill adaptation rates, and the pace of technological diffusion—variables that resist definitive empirical resolution.<br><strong>area:</strong> Economics and Labor Studies<br><strong>article_title:</strong> Artificial Intelligence and Labor Market Dynamics: Reconciling Competing Theoretical Frameworks</td>
+                <td class="criteria">• Captures both explicit topics (automation, employment, productivity) and implied conceptual themes (technological disruption, labor displacement, policy, skill adaptation)<br>• Reflects the contested nature of the passage by identifying competing perspectives as distinct topics rather than resolving them into a single consensus topic<br>• Avoids over-interpretation while including higher-order themes that emerge from multiple perspectives (e.g., technological change, labor market transformation)</td>
+                <td class="output"><pre>```json
+[
+  "Artificial intelligence",
+  "Labor market impact",
+  "Structural unemployment",
+  "AI-driven automation",
+  "Job displacement",
+  "Manufacturing sectors",
+  "Industrial revolutions",
+  "Technological disruption",
+  "Employment categories",
+  "Productivity",
+  "Routine cognitive tasks",
+  "AI oversight",
+  "AI training",
+  "Ethical governance",
+  "Policy interventions",
+  "Skill adaptation",
+  "Technological diffusion"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully complies with all mandatory requirements: it presents a valid JSON array of strings containing only topic names without commentary. Regarding secondary criteria, it effectively captures both explicit topics (artificial intelligence, labor markets, automation, job displacement) and implied conceptual themes (policy interventions, skill adaptation, technological diffusion). It reflects the contested nature of the passage by identifying competing mechanisms (job displacement vs. employment generation) as distinct topics rather than resolving them into false consensus. The extraction avoids over-interpretation while including higher-order themes like 'technological disruption' and 'technological diffusion' that emerge from multiple perspectives. The 17 topics are well-balanced and directly traceable to the source material.</td>
             </tr>
         
             </tbody>
