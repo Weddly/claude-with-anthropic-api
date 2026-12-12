@@ -1,14 +1,17 @@
 [
   {
-    "task": "Parse an AWS S3 bucket name from an S3 URI in the format 's3://bucket-name/key/path' and extract just the bucket name",
-    "format": "regex"
+    "task": "Parse an AWS S3 bucket name from an S3 URI in the format 's3://bucket-name/key/path'. Extract only the bucket name.",
+    "format": "regex",
+    "solution_criteria": "A regular expression that matches S3 URIs and captures the bucket name (the part between 's3://' and the first '/'), ignoring the object key path."
   },
   {
-    "task": "Create a JSON policy document for an AWS IAM role that allows EC2 instances to assume the role",
-    "format": "json"
+    "task": "Create a Python function that takes an AWS IAM policy dictionary and returns a list of all the resource ARNs specified in the policy.",
+    "format": "python",
+    "solution_criteria": "A function that iterates through all statements in an IAM policy and extracts unique resource ARNs, handling both string and array formats for the 'Resource' field."
   },
   {
-    "task": "Write a Python function that takes an AWS CloudWatch log message timestamp in ISO 8601 format and converts it to a Unix timestamp",
-    "format": "python"
+    "task": "Generate a valid AWS CloudFormation template JSON structure for creating an S3 bucket with versioning enabled and public access blocked.",
+    "format": "json",
+    "solution_criteria": "A valid CloudFormation template with correct AWSTemplateFormatVersion, Resources section containing an S3 bucket with VersioningConfiguration and PublicAccessBlockConfiguration properties properly configured."
   }
 ]
