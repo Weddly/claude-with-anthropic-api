@@ -1,0 +1,81 @@
+[
+  {
+    "output": "```json\n[\n  \"Deep learning architectures\",\n  \"Artificial intelligence\",\n  \"Convolutional neural networks\",\n  \"Computer vision\",\n  \"Recurrent neural networks\",\n  \"Transformer models\",\n  \"Natural language processing\",\n  \"Machine learning\",\n  \"Supervised learning\",\n  \"Gradient boosting\",\n  \"Tabular data prediction\",\n  \"Unsupervised learning\",\n  \"Clustering\",\n  \"Dimensionality reduction\",\n  \"Exploratory data analysis\",\n  \"Reinforcement learning\",\n  \"Robotics\",\n  \"Game-playing agents\",\n  \"Optimal control policies\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "Recent advances in deep learning architectures have revolutionized artificial intelligence applications across multiple domains. Convolutional neural networks (CNNs) have become the standard approach for computer vision tasks, while recurrent neural networks (RNNs) and transformer models dominate natural language processing. Within machine learning more broadly, supervised learning methods like gradient boosting have achieved state-of-the-art results in tabular data prediction, whereas unsupervised learning techniques such as clustering and dimensionality reduction remain essential for exploratory data analysis. The intersection of deep learning and reinforcement learning has produced breakthrough results in robotics and game-playing agents, demonstrating how artificial intelligence can learn optimal control policies without explicit human guidance.",
+        "area": "Computer Science / Artificial Intelligence",
+        "article_title": "Hierarchical Approaches in Modern Machine Learning: A Comparative Analysis of Deep Learning Methods"
+      },
+      "solution_criteria": [
+        "Extracts both broad topics (artificial intelligence, machine learning) and specific subtopics (deep learning, CNNs, RNNs, transformers, supervised/unsupervised learning, reinforcement learning)",
+        "Avoids redundancy by not listing the same topic at multiple granularity levels when only one level is appropriate",
+        "Includes application domains (computer vision, natural language processing, robotics) and technical methods (gradient boosting, clustering, dimensionality reduction) as distinct topics",
+        "Returns results as a JSON array of strings"
+      ],
+      "task_description": "Extract topics of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a passage containing overlapping or nested topics (e.g., 'machine learning' as a subtopic of 'artificial intelligence') to assess whether the prompt extracts topics at appropriate granularity levels"
+    },
+    "score": 8,
+    "reasoning": "The solution meets all mandatory requirements: it is a valid JSON array of strings, contains only topic names without commentary, and nothing else is included. Regarding secondary criteria, it successfully extracts both broad and specific topics, includes application domains and technical methods, and mostly avoids inappropriate redundancy. The inclusion of both 'Machine learning' and 'Deep learning architectures' represents a minor redundancy issue since deep learning is a subset of machine learning, but this is a small deficiency given the overall comprehensiveness. The solution demonstrates good judgment in topic extraction and appropriate granularity levels in almost all cases."
+  },
+  {
+    "output": "```json\n[\n  \"Marine ecosystem decline\",\n  \"Overfishing\",\n  \"Fish stock depletion\",\n  \"Market-based conservation\",\n  \"Tradable fishing quotas\",\n  \"Ecological thresholds\",\n  \"Fisheries management policy\",\n  \"Coastal communities\",\n  \"Open-access models\",\n  \"Biological sustainability\",\n  \"Economic returns\",\n  \"Small-scale fishers\",\n  \"Intergenerational equity\",\n  \"Resource distribution\",\n  \"Climate change\",\n  \"Ocean temperature patterns\",\n  \"Fish migration\",\n  \"Environmental economics\",\n  \"Socioeconomic factors\",\n  \"Capital acquisition\",\n  \"Economic forecasting\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "The decline of marine ecosystems due to overfishing has significant economic ramifications for coastal communities. While fishing industries traditionally operated on open-access models, recent ecological research demonstrates that fish stocks deplete at exponential rates under current harvest levels. Market-based conservation mechanisms, such as tradable fishing quotas, attempt to balance biological sustainability with economic returns. However, these policies must account for socioeconomic factors affecting small-scale fishers who lack capital for quota acquisition, raising questions about intergenerational equity and resource distribution. Simultaneously, climate-driven shifts in ocean temperature patterns alter fish migration routes, further complicating both ecological management and economic forecasting for dependent industries.",
+        "area": "Environmental Economics and Marine Science",
+        "article_title": "Integrating Ecological Thresholds and Market Mechanisms in Fisheries Management Policy"
+      },
+      "solution_criteria": [
+        "Identifies at least 4 distinct topics spanning environmental science and economics domains",
+        "Separates topics logically without over-combining or over-fragmenting (e.g., 'fishing economics' vs. 'marine ecosystem decline' as distinct topics)",
+        "Captures policy and social dimensions alongside biological and economic elements",
+        "Returns output as a JSON array of strings with clear, concise topic labels"
+      ],
+      "task_description": "Extract topics of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with an interdisciplinary passage combining multiple fields (e.g., environmental science + economics) to verify the prompt correctly identifies and separates distinct topic areas"
+    },
+    "score": 9,
+    "reasoning": "The solution fully satisfies all mandatory requirements: it presents a valid JSON array of strings containing only topic labels without commentary. Regarding secondary criteria, it exceeds the minimum of 4 distinct topics (21 total), maintains clear logical separation between environmental and economic domains, and captures policy and social dimensions alongside biological elements. The topics are appropriately granular\u2014avoiding both over-combination (e.g., not merging 'overfishing' with 'fish stock depletion') and excessive fragmentation. While there is minor room for consolidation of closely related concepts, the current level of topic distinction is reasonable and defensible for a scholarly article analysis."
+  },
+  {
+    "output": "```json\n[\n  \"CRISPR-Cas9 system\",\n  \"Gene editing\",\n  \"DNA sequence targeting\",\n  \"Base editing\",\n  \"Adenine base editors (ABEs)\",\n  \"Cytosine base editors (CBEs)\",\n  \"Double-strand breaks\",\n  \"Off-target mutagenesis\",\n  \"Gene therapy\",\n  \"Adeno-associated viruses (AAVs)\",\n  \"Viral delivery mechanisms\",\n  \"Packaging capacity\",\n  \"Immunogenicity\",\n  \"Lipid nanoparticles (LNPs)\",\n  \"Electroporation\",\n  \"Clinical translation\",\n  \"Genetic disorders\",\n  \"Sickle cell disease\",\n  \"\u03b2-thalassemia\",\n  \"Clinical trials\",\n  \"Multiplexed editing\",\n  \"Multiple loci targeting\",\n  \"Polygenic diseases\",\n  \"Molecular biology\",\n  \"Nucleotide conversion\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "The CRISPR-Cas9 system has revolutionized gene editing through its ability to target specific DNA sequences with high precision. Recent advances in base editing, particularly adenine base editors (ABEs) and cytosine base editors (CBEs), enable direct conversion of nucleotides without double-strand breaks, thereby reducing off-target mutagenesis. The delivery of CRISPR components via adeno-associated viruses (AAVs) presents significant challenges in terms of packaging capacity and immunogenicity, prompting investigation into alternative delivery mechanisms including lipid nanoparticles (LNPs) and electroporation. Additionally, the therapeutic applications of CRISPR-Cas9 for treating genetic disorders such as sickle cell disease and \u03b2-thalassemia have entered clinical trials, while multiplexed editing approaches targeting multiple loci simultaneously show promise for polygenic diseases.",
+        "area": "Molecular Biology and Gene Therapy",
+        "article_title": "Advances in CRISPR-Based Gene Editing Technologies and Clinical Translation"
+      },
+      "solution_criteria": [
+        "All domain-specific terms and acronyms (CRISPR-Cas9, ABEs, CBEs, AAVs, LNPs) are recognized and extracted as distinct topics",
+        "Technical concepts (base editing, off-target mutagenesis, multiplexed editing) are identified as separate topics",
+        "Output is a valid JSON array of strings with no duplicates",
+        "Response includes at least 8 distinct topics extracted from the passage"
+      ],
+      "task_description": "Extract topics of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a highly specialized academic passage using domain-specific jargon and acronyms (e.g., molecular biology or quantum physics) to ensure technical terminology is properly recognized and formatted as distinct topics"
+    },
+    "score": 10,
+    "reasoning": "The solution fully complies with all mandatory requirements: it contains a valid JSON array of strings with only topic names and no extra commentary, includes no duplicates, and contains 25 distinct topics far exceeding the 8-topic minimum. All secondary criteria are met\u2014domain-specific terms and acronyms are recognized and extracted, and technical concepts are properly identified. The only minor weakness is the inclusion of a few slightly redundant or overly broad topics, but this does not violate any stated criteria. The solution is well-structured, comprehensive, and directly addresses the task requirements."
+  },
+  {
+    "output": "```json\n[\n  \"Artificial intelligence\",\n  \"Labor market dynamics\",\n  \"AI-driven automation\",\n  \"Structural unemployment\",\n  \"Job displacement\",\n  \"Manufacturing sectors\",\n  \"Technological disruption\",\n  \"Employment categories\",\n  \"Productivity\",\n  \"Routine cognitive tasks\",\n  \"AI oversight\",\n  \"AI training\",\n  \"Ethical governance\",\n  \"Policy interventions\",\n  \"Skill adaptation\",\n  \"Technological diffusion\",\n  \"Economic theory\",\n  \"Labor economics\",\n  \"Industrial revolutions\",\n  \"Job creation\",\n  \"Technological unemployment\"\n]\n```",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "The question of artificial intelligence's impact on labor markets remains contested among economists. Some scholars argue that AI-driven automation will create significant structural unemployment, pointing to historical precedent from industrial revolutions and citing studies showing job displacement in manufacturing sectors. Conversely, others contend that technological disruption has historically generated new employment categories and increased overall productivity, suggesting fears of permanent job loss are unfounded. A third perspective emerges from labor economists who acknowledge both mechanisms simultaneously operate: while certain routine cognitive tasks face obsolescence, complementary roles in AI oversight, training, and ethical governance may proliferate. The resolution hinges on largely unpredictable factors including policy interventions, skill adaptation rates, and the pace of technological diffusion\u2014variables that resist definitive empirical resolution.",
+        "area": "Economics and Labor Studies",
+        "article_title": "Artificial Intelligence and Labor Market Dynamics: Reconciling Competing Theoretical Frameworks"
+      },
+      "solution_criteria": [
+        "Captures both explicit topics (automation, employment, productivity) and implied conceptual themes (technological disruption, labor displacement, policy, skill adaptation)",
+        "Reflects the contested nature of the passage by identifying competing perspectives as distinct topics rather than resolving them into a single consensus topic",
+        "Avoids over-interpretation while including higher-order themes that emerge from multiple perspectives (e.g., technological change, labor market transformation)"
+      ],
+      "task_description": "Extract topics of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a passage that discusses controversial or nuanced arguments with multiple competing perspectives to evaluate how the prompt handles topics that are implied or contested rather than explicitly stated"
+    },
+    "score": 8,
+    "reasoning": "The solution fully complies with mandatory requirements: it is a valid JSON array containing only topic strings with no commentary. It successfully captures explicit topics from the passage (automation, unemployment, displacement, productivity) and implied themes (policy, skill adaptation, technological change). The inclusion of both 'Job creation' and 'Technological unemployment' reflects competing perspectives. However, some included topics like 'Economic theory' and 'Industrial revolutions' are peripheral references rather than core article topics, and the solution could more explicitly capture the contested theoretical frameworks aspect through its topic selection. These are secondary criteria issues that don't prevent strong performance."
+  }
+]

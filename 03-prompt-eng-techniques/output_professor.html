@@ -1,0 +1,280 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">4</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">8.8 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">100.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a passage containing overlapping or nested topics (e.g., 'machine learning' as a subtopic of 'artificial intelligence') to assess whether the prompt extracts topics at appropriate granularity levels</td>
+                <td class="prompt-inputs"><strong>content:</strong> Recent advances in deep learning architectures have revolutionized artificial intelligence applications across multiple domains. Convolutional neural networks (CNNs) have become the standard approach for computer vision tasks, while recurrent neural networks (RNNs) and transformer models dominate natural language processing. Within machine learning more broadly, supervised learning methods like gradient boosting have achieved state-of-the-art results in tabular data prediction, whereas unsupervised learning techniques such as clustering and dimensionality reduction remain essential for exploratory data analysis. The intersection of deep learning and reinforcement learning has produced breakthrough results in robotics and game-playing agents, demonstrating how artificial intelligence can learn optimal control policies without explicit human guidance.<br><strong>area:</strong> Computer Science / Artificial Intelligence<br><strong>article_title:</strong> Hierarchical Approaches in Modern Machine Learning: A Comparative Analysis of Deep Learning Methods</td>
+                <td class="criteria">• Extracts both broad topics (artificial intelligence, machine learning) and specific subtopics (deep learning, CNNs, RNNs, transformers, supervised/unsupervised learning, reinforcement learning)<br>• Avoids redundancy by not listing the same topic at multiple granularity levels when only one level is appropriate<br>• Includes application domains (computer vision, natural language processing, robotics) and technical methods (gradient boosting, clustering, dimensionality reduction) as distinct topics<br>• Returns results as a JSON array of strings</td>
+                <td class="output"><pre>```json
+[
+  "Deep learning architectures",
+  "Artificial intelligence",
+  "Convolutional neural networks",
+  "Computer vision",
+  "Recurrent neural networks",
+  "Transformer models",
+  "Natural language processing",
+  "Machine learning",
+  "Supervised learning",
+  "Gradient boosting",
+  "Tabular data prediction",
+  "Unsupervised learning",
+  "Clustering",
+  "Dimensionality reduction",
+  "Exploratory data analysis",
+  "Reinforcement learning",
+  "Robotics",
+  "Game-playing agents",
+  "Optimal control policies"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements: it is a valid JSON array of strings, contains only topic names without commentary, and nothing else is included. Regarding secondary criteria, it successfully extracts both broad and specific topics, includes application domains and technical methods, and mostly avoids inappropriate redundancy. The inclusion of both 'Machine learning' and 'Deep learning architectures' represents a minor redundancy issue since deep learning is a subset of machine learning, but this is a small deficiency given the overall comprehensiveness. The solution demonstrates good judgment in topic extraction and appropriate granularity levels in almost all cases.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with an interdisciplinary passage combining multiple fields (e.g., environmental science + economics) to verify the prompt correctly identifies and separates distinct topic areas</td>
+                <td class="prompt-inputs"><strong>content:</strong> The decline of marine ecosystems due to overfishing has significant economic ramifications for coastal communities. While fishing industries traditionally operated on open-access models, recent ecological research demonstrates that fish stocks deplete at exponential rates under current harvest levels. Market-based conservation mechanisms, such as tradable fishing quotas, attempt to balance biological sustainability with economic returns. However, these policies must account for socioeconomic factors affecting small-scale fishers who lack capital for quota acquisition, raising questions about intergenerational equity and resource distribution. Simultaneously, climate-driven shifts in ocean temperature patterns alter fish migration routes, further complicating both ecological management and economic forecasting for dependent industries.<br><strong>area:</strong> Environmental Economics and Marine Science<br><strong>article_title:</strong> Integrating Ecological Thresholds and Market Mechanisms in Fisheries Management Policy</td>
+                <td class="criteria">• Identifies at least 4 distinct topics spanning environmental science and economics domains<br>• Separates topics logically without over-combining or over-fragmenting (e.g., 'fishing economics' vs. 'marine ecosystem decline' as distinct topics)<br>• Captures policy and social dimensions alongside biological and economic elements<br>• Returns output as a JSON array of strings with clear, concise topic labels</td>
+                <td class="output"><pre>```json
+[
+  "Marine ecosystem decline",
+  "Overfishing",
+  "Fish stock depletion",
+  "Market-based conservation",
+  "Tradable fishing quotas",
+  "Ecological thresholds",
+  "Fisheries management policy",
+  "Coastal communities",
+  "Open-access models",
+  "Biological sustainability",
+  "Economic returns",
+  "Small-scale fishers",
+  "Intergenerational equity",
+  "Resource distribution",
+  "Climate change",
+  "Ocean temperature patterns",
+  "Fish migration",
+  "Environmental economics",
+  "Socioeconomic factors",
+  "Capital acquisition",
+  "Economic forecasting"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements: it presents a valid JSON array of strings containing only topic labels without commentary. Regarding secondary criteria, it exceeds the minimum of 4 distinct topics (21 total), maintains clear logical separation between environmental and economic domains, and captures policy and social dimensions alongside biological elements. The topics are appropriately granular—avoiding both over-combination (e.g., not merging 'overfishing' with 'fish stock depletion') and excessive fragmentation. While there is minor room for consolidation of closely related concepts, the current level of topic distinction is reasonable and defensible for a scholarly article analysis.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a highly specialized academic passage using domain-specific jargon and acronyms (e.g., molecular biology or quantum physics) to ensure technical terminology is properly recognized and formatted as distinct topics</td>
+                <td class="prompt-inputs"><strong>content:</strong> The CRISPR-Cas9 system has revolutionized gene editing through its ability to target specific DNA sequences with high precision. Recent advances in base editing, particularly adenine base editors (ABEs) and cytosine base editors (CBEs), enable direct conversion of nucleotides without double-strand breaks, thereby reducing off-target mutagenesis. The delivery of CRISPR components via adeno-associated viruses (AAVs) presents significant challenges in terms of packaging capacity and immunogenicity, prompting investigation into alternative delivery mechanisms including lipid nanoparticles (LNPs) and electroporation. Additionally, the therapeutic applications of CRISPR-Cas9 for treating genetic disorders such as sickle cell disease and β-thalassemia have entered clinical trials, while multiplexed editing approaches targeting multiple loci simultaneously show promise for polygenic diseases.<br><strong>area:</strong> Molecular Biology and Gene Therapy<br><strong>article_title:</strong> Advances in CRISPR-Based Gene Editing Technologies and Clinical Translation</td>
+                <td class="criteria">• All domain-specific terms and acronyms (CRISPR-Cas9, ABEs, CBEs, AAVs, LNPs) are recognized and extracted as distinct topics<br>• Technical concepts (base editing, off-target mutagenesis, multiplexed editing) are identified as separate topics<br>• Output is a valid JSON array of strings with no duplicates<br>• Response includes at least 8 distinct topics extracted from the passage</td>
+                <td class="output"><pre>```json
+[
+  "CRISPR-Cas9 system",
+  "Gene editing",
+  "DNA sequence targeting",
+  "Base editing",
+  "Adenine base editors (ABEs)",
+  "Cytosine base editors (CBEs)",
+  "Double-strand breaks",
+  "Off-target mutagenesis",
+  "Gene therapy",
+  "Adeno-associated viruses (AAVs)",
+  "Viral delivery mechanisms",
+  "Packaging capacity",
+  "Immunogenicity",
+  "Lipid nanoparticles (LNPs)",
+  "Electroporation",
+  "Clinical translation",
+  "Genetic disorders",
+  "Sickle cell disease",
+  "β-thalassemia",
+  "Clinical trials",
+  "Multiplexed editing",
+  "Multiple loci targeting",
+  "Polygenic diseases",
+  "Molecular biology",
+  "Nucleotide conversion"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">10</span></td>
+                <td class="reasoning">The solution fully complies with all mandatory requirements: it contains a valid JSON array of strings with only topic names and no extra commentary, includes no duplicates, and contains 25 distinct topics far exceeding the 8-topic minimum. All secondary criteria are met—domain-specific terms and acronyms are recognized and extracted, and technical concepts are properly identified. The only minor weakness is the inclusion of a few slightly redundant or overly broad topics, but this does not violate any stated criteria. The solution is well-structured, comprehensive, and directly addresses the task requirements.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a passage that discusses controversial or nuanced arguments with multiple competing perspectives to evaluate how the prompt handles topics that are implied or contested rather than explicitly stated</td>
+                <td class="prompt-inputs"><strong>content:</strong> The question of artificial intelligence's impact on labor markets remains contested among economists. Some scholars argue that AI-driven automation will create significant structural unemployment, pointing to historical precedent from industrial revolutions and citing studies showing job displacement in manufacturing sectors. Conversely, others contend that technological disruption has historically generated new employment categories and increased overall productivity, suggesting fears of permanent job loss are unfounded. A third perspective emerges from labor economists who acknowledge both mechanisms simultaneously operate: while certain routine cognitive tasks face obsolescence, complementary roles in AI oversight, training, and ethical governance may proliferate. The resolution hinges on largely unpredictable factors including policy interventions, skill adaptation rates, and the pace of technological diffusion—variables that resist definitive empirical resolution.<br><strong>area:</strong> Economics and Labor Studies<br><strong>article_title:</strong> Artificial Intelligence and Labor Market Dynamics: Reconciling Competing Theoretical Frameworks</td>
+                <td class="criteria">• Captures both explicit topics (automation, employment, productivity) and implied conceptual themes (technological disruption, labor displacement, policy, skill adaptation)<br>• Reflects the contested nature of the passage by identifying competing perspectives as distinct topics rather than resolving them into a single consensus topic<br>• Avoids over-interpretation while including higher-order themes that emerge from multiple perspectives (e.g., technological change, labor market transformation)</td>
+                <td class="output"><pre>```json
+[
+  "Artificial intelligence",
+  "Labor market dynamics",
+  "AI-driven automation",
+  "Structural unemployment",
+  "Job displacement",
+  "Manufacturing sectors",
+  "Technological disruption",
+  "Employment categories",
+  "Productivity",
+  "Routine cognitive tasks",
+  "AI oversight",
+  "AI training",
+  "Ethical governance",
+  "Policy interventions",
+  "Skill adaptation",
+  "Technological diffusion",
+  "Economic theory",
+  "Labor economics",
+  "Industrial revolutions",
+  "Job creation",
+  "Technological unemployment"
+]
+```</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution fully complies with mandatory requirements: it is a valid JSON array containing only topic strings with no commentary. It successfully captures explicit topics from the passage (automation, unemployment, displacement, productivity) and implied themes (policy, skill adaptation, technological change). The inclusion of both 'Job creation' and 'Technological unemployment' reflects competing perspectives. However, some included topics like 'Economic theory' and 'Industrial revolutions' are peripheral references rather than core article topics, and the solution could more explicitly capture the contested theoretical frameworks aspect through its topic selection. These are secondary criteria issues that don't prevent strong performance.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    
