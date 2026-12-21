@@ -23,7 +23,7 @@ An MCP server that exposes document conversion and processing tools to AI assist
 - `tools/` holds the implementations as plain Python functions with no dependency on the server, so tests import and call them directly.
 - `tests/fixtures/` holds sample DOCX and PDF files for conversion tests.
 
-A function in `tools/` is not available to clients until `main.py` registers it. Currently only `add` is registered. `binary_document_to_markdown` in `tools/document.py` is a tested helper built on `markitdown`, but it is not exposed as a tool.
+A function in `tools/` is not available to clients until `main.py` registers it. Currently `add` and `document_path_to_markdown` are registered. `binary_document_to_markdown` in `tools/document.py` is a tested helper built on `markitdown`; `document_path_to_markdown` uses it, but it is not exposed as a tool itself.
 
 ## Code style
 
